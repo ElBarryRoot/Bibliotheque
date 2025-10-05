@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de QCM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .options li {
+            margin-bottom: 10px;
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .options li:hover {
+            background-color: #d3d3d3;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .result span {
+            font-weight: bold;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Jeu de QCM</h2>
+    <div class="question" id="question"></div>
+    <ul class="options" id="options"></ul>
+    <div class="result" id="result"></div>
+    <button class="button" id="nextBtn" style="display: none;">Prochaine question</button>
+</div>
+
+<script>
+    // Définir les questions et réponses
+    const questions = [
+        {
+            question: "Quelle est la capitale de la France ?",
+            options: ["Paris", "Londres", "Berlin", "Madrid"],
+            correctAnswer: "Paris"
+        },
+        {
+            question: "Combien de continents y a-t-il sur Terre ?",
+            options: ["5", "6", "7", "8"],
+            correctAnswer: "7"
+        },
+        {
+            question: "Quel est le plus grand océan du monde ?",
+            options: ["Atlantique", "Pacifique", "Indien", "Arctique"],
+            correctAnswer: "Pacifique"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    // Afficher la question actuelle
+    function loadQuestion() {
+        const question = questions[currentQuestionIndex];
+        document.getElementById('question').textContent = question.question;
+        
+        const optionsList = document.getElementById('options');
+        optionsList.innerHTML = '';
+
+        question.options.forEach(option => {
+            const li = document.createElement('li');
+            li.textContent = option;
+            li.onclick = () => checkAnswer(option);
+            optionsList.appendChild(li);
+        });
+
+        document.getElementById('result').textContent = '';
+        document.getElementById('nextBtn').style.display = 'none';
+    }
+
+    // Vérifier la réponse
+    function checkAnswer(selectedOption) {
+        const correctAnswer = questions[currentQuestionIndex].correctAnswer;
+        const result = document.getElementById('result');
+
+        if (selectedOption === correctAnswer) {
+            score++;
+            result.innerHTML = `<span>Bonne réponse !</span> Votre score est de ${score}.`;
+        } else {
+            result.innerHTML = `<span>Mauvaise réponse.</span> La bonne réponse est: ${correctAnswer}.`;
+        }
+
+        document.getElementById('nextBtn').style.display = 'block';
+    }
+
+    // Passer à la question suivante
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            document.getElementById('question').textContent = "Félicitations, vous avez terminé le quiz !";
+            document.getElementById('options').innerHTML = '';
+            document.getElementById('result').textContent = `Votre score final est de ${score} sur ${questions.length}.`;
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+    }
+
+    // Charger la première question
+    loadQuestion();
+
+    // Ajouter l'événement pour le bouton "Prochaine question"
+    document.getElementById('nextBtn').onclick = nextQuestion;
+</script>
+
+</body>
+</html>
